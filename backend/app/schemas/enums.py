@@ -1,0 +1,210 @@
+from enum import StrEnum
+
+
+class RepairOperationType(StrEnum):
+    """Strictly enumerated supported data repair operations.
+    The LLM may ONLY select from this fixed set. No arbitrary code execution permitted.
+    """
+    # Legacy/broad operations (preserved for backward compatibility)
+    DROP_DUPLICATES = "DROP_DUPLICATES"
+    IMPUTE_MISSING = "IMPUTE_MISSING"
+    CAP_OUTLIERS = "CAP_OUTLIERS"
+    DROP_COLUMN = "DROP_COLUMN"
+    ENCODE_CATEGORICAL = "ENCODE_CATEGORICAL"
+    SCALE_FEATURES = "SCALE_FEATURES"
+    TRANSFORM_FEATURE = "TRANSFORM_FEATURE"
+    DROP_ROWS = "DROP_ROWS"
+
+    # Completeness operations
+    MISSING_VALUE_IMPUTATION = "MISSING_VALUE_IMPUTATION"
+    MISSING_VALUE_COLUMN_DROP = "MISSING_VALUE_COLUMN_DROP"
+    MISSING_VALUE_ROW_DROP = "MISSING_VALUE_ROW_DROP"
+
+    # Uniqueness operations
+    DUPLICATE_REMOVAL = "DUPLICATE_REMOVAL"
+
+    # Validity operations
+    TYPE_CORRECTION = "TYPE_CORRECTION"
+    INVALID_VALUE_HANDLING = "INVALID_VALUE_HANDLING"
+    VALUE_NORMALIZATION = "VALUE_NORMALIZATION"
+
+    # Consistency operations
+    CATEGORY_NORMALIZATION = "CATEGORY_NORMALIZATION"
+    STRING_NORMALIZATION = "STRING_NORMALIZATION"
+    FORMAT_NORMALIZATION = "FORMAT_NORMALIZATION"
+
+    # Accuracy / Plausibility operations
+    OUTLIER_REVIEW = "OUTLIER_REVIEW"
+    OUTLIER_HANDLING = "OUTLIER_HANDLING"
+    ROBUST_TRANSFORMATION = "ROBUST_TRANSFORMATION"
+
+    # Integrity operations
+    CONSTANT_COLUMN_REMOVAL = "CONSTANT_COLUMN_REMOVAL"
+    ID_COLUMN_REVIEW = "ID_COLUMN_REVIEW"
+    STRUCTURAL_CLEANUP = "STRUCTURAL_CLEANUP"
+
+    # Encoding operations (Planning only in Phase 3)
+    BINARY_ENCODING = "BINARY_ENCODING"
+    ONE_HOT_ENCODING = "ONE_HOT_ENCODING"
+    ORDINAL_ENCODING = "ORDINAL_ENCODING"
+    HIGH_CARDINALITY_ENCODING_REVIEW = "HIGH_CARDINALITY_ENCODING_REVIEW"
+
+
+class RiskLevel(StrEnum):
+    """Risk tier for data repair operations."""
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+    CRITICAL = "CRITICAL"
+
+
+class QualityDimension(StrEnum):
+    """The six canonical foundational dimensions of data quality."""
+    COMPLETENESS = "completeness"
+    UNIQUENESS = "uniqueness"
+    VALIDITY = "validity"
+    CONSISTENCY = "consistency"
+    ACCURACY_PLAUSIBILITY = "accuracy_plausibility"
+    INTEGRITY = "integrity"
+
+
+class ColumnDataType(StrEnum):
+    """Inferred semantic data type of dataset columns."""
+    NUMERICAL_CONTINUOUS = "numerical_continuous"
+    NUMERICAL_DISCRETE = "numerical_discrete"
+    CATEGORICAL_NOMINAL = "categorical_nominal"
+    CATEGORICAL_ORDINAL = "categorical_ordinal"
+    BOOLEAN = "boolean"
+    DATETIME = "datetime"
+    IDENTIFIER = "identifier"
+    TEXT = "text"
+    UNKNOWN = "unknown"
+
+
+class HumanGate1Status(StrEnum):
+    """Possible outcomes for Human Gate 1 (Repair Plan Approval)."""
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    MODIFIED = "MODIFIED"
+    EDITED_AND_APPROVED = "EDITED_AND_APPROVED"
+    REJECTED = "REJECTED"
+
+
+class HumanGate2Status(StrEnum):
+    """Possible outcomes for Human Gate 2 (Final Dataset Verification)."""
+    PENDING = "PENDING"
+    APPROVED = "APPROVED"
+    REJECTED = "REJECTED"
+    REQUEST_CHANGES = "REQUEST_CHANGES"
+
+
+class ReadinessStatus(StrEnum):
+    """ML/DL Readiness evaluation status."""
+    READY = "READY"
+    READY_WITH_WARNINGS = "READY_WITH_WARNINGS"
+    NOT_READY = "NOT_READY"
+    REVIEW_REQUIRED = "REVIEW_REQUIRED"
+
+
+class CriticVerdict(StrEnum):
+    """Adversarial Critic verdict."""
+    PASS = "PASS"
+    WARNING = "WARNING"
+    FAIL = "FAIL"
+
+
+class ValidationStatus(StrEnum):
+    """Status outcomes for validation and dimension checks."""
+    PASS = "PASS"
+    PASS_WITH_WARNINGS = "PASS_WITH_WARNINGS"
+    FAIL = "FAIL"
+
+
+class ExecutionStatus(StrEnum):
+    """Execution status for specialized agents."""
+    SUCCESS = "SUCCESS"
+    FAILED = "FAILED"
+    SKIPPED = "SKIPPED"
+    BLOCKED = "BLOCKED"
+    REVIEW_REQUIRED = "REVIEW_REQUIRED"
+
+
+class LineageEventType(StrEnum):
+    """Immutable data lineage event types."""
+    DATASET_CREATED = "DATASET_CREATED"
+    PROFILE_GENERATED = "PROFILE_GENERATED"
+    QUALITY_ASSESSED = "QUALITY_ASSESSED"
+    REPAIR_PLANNED = "REPAIR_PLANNED"
+    HUMAN_APPROVAL_GATE_1 = "HUMAN_APPROVAL_GATE_1"
+    REPAIR_EXECUTED = "REPAIR_EXECUTED"
+    REPAIR_FAILED = "REPAIR_FAILED"
+    VALIDATION_STARTED = "VALIDATION_STARTED"
+    VALIDATION_COMPLETED = "VALIDATION_COMPLETED"
+    CRITIC_STARTED = "CRITIC_STARTED"
+    CRITIC_COMPLETED = "CRITIC_COMPLETED"
+    CRITIC_FAILED = "CRITIC_FAILED"
+    CRITIC_ESCALATED = "CRITIC_ESCALATED"
+    READINESS_STARTED = "READINESS_STARTED"
+    READINESS_ASSESSED = "READINESS_ASSESSED"
+    READINESS_COMPLETED = "READINESS_COMPLETED"
+    GATE_2_PRESENTED = "GATE_2_PRESENTED"
+    GATE_2_APPROVED = "GATE_2_APPROVED"
+    GATE_2_REJECTED = "GATE_2_REJECTED"
+    GATE_2_CHANGES_REQUESTED = "GATE_2_CHANGES_REQUESTED"
+    HUMAN_APPROVAL_GATE_2 = "HUMAN_APPROVAL_GATE_2"
+    FINAL_APPROVAL = "FINAL_APPROVAL"
+    DATASET_FINALIZED = "DATASET_FINALIZED"
+    AUDIT_REPORT_GENERATED = "AUDIT_REPORT_GENERATED"
+    PDF_REPORT_GENERATED = "PDF_REPORT_GENERATED"
+    ML_EVALUATION_STARTED = "ML_EVALUATION_STARTED"
+    ML_EVALUATION_COMPLETED = "ML_EVALUATION_COMPLETED"
+    ML_EVALUATION_FAILED = "ML_EVALUATION_FAILED"
+
+
+class WorkflowStatus(StrEnum):
+    """Overall workflow lifecycle status."""
+    INITIALIZED = "INITIALIZED"
+    PROFILING = "PROFILING"
+    QUALITY_ASSESSMENT = "QUALITY_ASSESSMENT"
+    REPAIR_PLANNING = "REPAIR_PLANNING"
+    AWAITING_GATE_1 = "AWAITING_GATE_1"
+    REPAIR_EXECUTION = "REPAIR_EXECUTION"
+    REPAIRED = "REPAIRED"
+    PARTIALLY_REPAIRED = "PARTIALLY_REPAIRED"
+    VALIDATION = "VALIDATION"
+    VALIDATING = "VALIDATING"
+    VALIDATED = "VALIDATED"
+    CRITIQUE = "CRITIQUE"
+    CRITIQUING = "CRITIQUING"
+    CRITIQUED = "CRITIQUED"
+    CRITIC_ESCALATED = "CRITIC_ESCALATED"
+    REPLANNING = "REPLANNING"
+    ML_READINESS = "ML_READINESS"
+    READINESS_ASSESSED = "READINESS_ASSESSED"
+    AWAITING_GATE_2 = "AWAITING_GATE_2"
+    GATE_2_APPROVED = "GATE_2_APPROVED"
+    GATE_2_REJECTED = "GATE_2_REJECTED"
+    GATE_2_CHANGES_REQUESTED = "GATE_2_CHANGES_REQUESTED"
+    FINALIZED = "FINALIZED"
+    ML_EVALUATION = "ML_EVALUATION"
+    EVALUATED = "EVALUATED"
+    EVALUATION_FAILED = "EVALUATION_FAILED"
+    FAILED = "FAILED"
+    REJECTED = "REJECTED"
+
+
+class TaskType(StrEnum):
+    """Downstream Machine Learning task type."""
+    CLASSIFICATION = "CLASSIFICATION"
+    REGRESSION = "REGRESSION"
+    REVIEW_REQUIRED = "REVIEW_REQUIRED"
+
+
+class EvaluationOutcome(StrEnum):
+    """Empirical comparative evaluation conclusion."""
+    IMPROVED = "IMPROVED"
+    NO_SIGNIFICANT_CHANGE = "NO_SIGNIFICANT_CHANGE"
+    DEGRADED = "DEGRADED"
+    MIXED_RESULT = "MIXED_RESULT"
+    INCONCLUSIVE = "INCONCLUSIVE"
+

@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: syntera_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: syntera_user
+      POSTGRES_PASSWORD: syntera_secret
+      POSTGRES_DB: syntera
+    ports:
+      - "5432:5432"
+    volumes:
+      - syntera_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U syntera_user -d syntera"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: syntera_backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - LOG_LEVEL=INFO
+      - DATABASE_URL=postgresql://syntera_user:syntera_secret@postgres:5432/syntera
+      - STORAGE_PATH=/app/storage
+      - MAX_REPAIR_ITERATIONS=3
+      - LLM_PROVIDER=openai
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+    volumes:
+      - ./storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  syntera_pgdata:
